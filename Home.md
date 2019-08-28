@@ -1,58 +1,58 @@
 
 # 操作
 
-  - [編譯](編譯.md)
-  - [go指令](go指令.md)
+  - [編譯](/操作/編譯)
+  - [go指令](/操作/go指令)
 
 
 # import
-  >  [**使用package**](使用package.md) 
+  >  [**使用package**](/import/使用package) 
 
-  - [strings](strings.md)
-  - [time](time.md)
-  - [os](os.md)
-  - [strconv](stronv.md)
-  - [net/http](net/http.md)
-  - [io/ioutil](io/ioutil.md)
-  - [fmt](fmt.md)
+  - [strings](/import/strings)
+  - [time](/import/time)
+  - [os](/import/os)
+  - [strconv](/import/stronv)
+  - [net/http](/import/nethttp)
+  - [io/ioutil](/import/ioioutil)
+  - [fmt](/import/fmt)
 
 # 保留字
   - 包管理
-    - [import](使用package.md) 
-    - [package](使用package.md) 
+    - [import](/保留字/使用package) 
+    - [package](/保留字/使用package) 
   - 聲明定義
-    - [chan](chan.md)
-    - [const](const.md)
-    - [func](func.md)
-    - [interface](interface.md)
-    - [map](map.md)
-    - [struct](struct.md) 
-    - [type](type.md)
-    - [var](var.md)
+    - [chan](/保留字/chan)
+    - [const](/保留字/const)
+    - [func](/保留字/func)
+    - [interface](/保留字/interface)
+    - [map](/保留字/map)
+    - [struct](/保留字/struct) 
+    - [type](/保留字/type)
+    - [var](/保留字/var)
   - 流程控制
-    - [switch類](switch.md)
+    - [switch類](/保留字/switch)
       - case
       - default
       - switch
       - fallthrough
     - 中斷類
-      - [continue](continue.md)
-      - [break](break.md)
+      - [continue](/保留字/continue)
+      - [break](/保留字/break)
     - 其他
-      - [defer](defer.md)
-      - [else](else.md)
-      - [for](for.md)
-      - [go](go.md)
-      - [goto](goto.md)
-      - [if](if.md)
-      - [range](range.md)
-      - [return](return.md)
-      - [select](select.md)
-      - [chan](chan.md)
+      - [defer](/保留字/defer)
+      - [else](/保留字/else)
+      - [for](/保留字/for)
+      - [go](/保留字/go)
+      - [goto](/保留字/goto)
+      - [if](/保留字/if)
+      - [range](/保留字/range)
+      - [return](/保留字/return)
+      - [select](/保留字/select)
+      - [chan](/保留字/chan)
 
 
 # 常用操作
-  - [字串長度](字串長度.md)
+  - [字串長度](/常用操作/字串長度)
     
 
  
