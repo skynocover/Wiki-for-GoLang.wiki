@@ -49,7 +49,6 @@
       - [range](range)
       - [return](return)
       - [select](select)
-      - [chan](chan)
 
 
 # 常用操作
