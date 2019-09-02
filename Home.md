@@ -3,6 +3,8 @@
 
   - [編譯](編譯)
   - [go指令](go指令)
+  - [指令](指令)
+  - [init](init)
 
 
 
@@ -14,12 +16,12 @@
   - [os](os)
   - [strconv](stronv)
   - [net/http](nethttp)
-  - [io/ioutil](ioioutil)
+  - [io/ioutil](ioioutil) 檔案讀取,已包裝過不需釋放資源
   - [fmt](fmt)
 
 # 保留字
   - 包管理
-    - [import](使用package) 
+    - [import](import) 
     - [package](使用package) 
   - 聲明定義
     - [chan](chan)
@@ -31,21 +33,22 @@
     - [type](type)
     - [var](var)
   - 流程控制
-    - [switch類](switch)
-      - case
-      - default
-      - switch
-      - fallthrough
+    - 邏輯
+      - [switch類](switch)
+        - case
+        - default
+        - switch
+        - fallthrough
+      - [if](if)  
+          - else
+      - [goto](goto)
+      - [for](for)
     - 中斷類
       - [continue](continue)
       - [break](break)
     - 其他
       - [defer](defer)
-      - [else](else)
-      - [for](for)
       - [go](go)
-      - [goto](goto)
-      - [if](if)
       - [range](range)
       - [return](return)
       - [select](select)
@@ -53,6 +56,7 @@
 
 # 常用操作
   - [字串長度](字串長度)
+  - [字串轉換](字串轉換)
     
 
  
