@@ -24,7 +24,7 @@ p = &Vertex{1, 2} 类型为 *Vertex
 
 ----
 
-## Get
+## method
 
 - 使用指標進行傳值
 
@@ -34,8 +34,7 @@ p = &Vertex{1, 2} 类型为 *Vertex
 go GetImg(down.name(), down.pic.URL)
 
 func (down *page) name() string { //得到本子名稱
-    var name = catch(down.html, "<div class=\"item_title\">", "<div class=\"item_info cl\">")
-    name = catch(name, "<h1>", "<span class=")
+    var name = catch(down.html, "<h1>", "<span class=")
     if name != "" {
         os.Mkdir(name, os.ModePerm)
         return name
@@ -52,7 +51,6 @@ down.Name()
 go GetImg(down.name, down.pic.URL)
 
 func (down *page) Name() { //得到本子名稱
-    down.name = catch(down.html, "<div class=\"item_title\">", "<div class=\"item_info cl\">")
     down.name = catch(down.name, "<h1>", "<span class=")
     if down.name != "" {
         os.Mkdir(name, os.ModePerm)
@@ -70,8 +68,8 @@ type Point struct {
     X, Y int
 }
 //圓
-type Circle struct {
-    Center Point
+type Circle struct { 
+    Center Point //概念類似繼承
     Radius int
 }
 //車輪

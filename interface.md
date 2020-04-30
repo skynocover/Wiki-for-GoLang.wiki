@@ -1,3 +1,5 @@
+# interface
+
 ```go
 var a interface{} //範用型別
 
@@ -12,7 +14,6 @@ Close()
 
 }
 ```
-
 
 ```go
 type geometry interface { //繼承area以及perimeter
@@ -48,7 +49,7 @@ fmt.Println(g.perimeter())
 }
 
 func main() {
-s := square{width: 3, height: 4} //宣告struct 
+s := square{width: 3, height: 4} //宣告struct
 c := circle{radius: 5}
 
 measure(s) //{3,4} 12
