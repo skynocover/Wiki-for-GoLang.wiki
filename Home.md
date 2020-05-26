@@ -18,19 +18,20 @@
 - [io/ioutil](ioioutil) 檔案讀取,已包裝過不需釋放資源
 - [fmt](fmt)
 - [gin](gin)
+- [flag](flag)
 
 # 保留字
 
 - 包管理
-  - [import](import) 
-  - [package](使用package) 
+  - [import](import)
+  - [package](使用package)
 - 聲明定義
   - [chan](chan)
   - [const](const)
   - [func](func)
   - [interface](interface)
   - [map](map)
-  - [struct](struct) 
+  - [struct](struct)
   - [type](type)
   - [var](var)
 - 流程控制
@@ -61,3 +62,4 @@
 - [清空用](清空用)
 - [讀取輸入](讀取輸入)
 - [四捨五入](四捨五入)
+- [型別判斷](型別判斷)
