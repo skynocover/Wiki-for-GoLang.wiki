@@ -36,7 +36,7 @@ string flag: test
 
 ```
 
-- 用法
+## 基本用法
 
 ```cmd
 ./main.exe -intflag 12 -boolflag 1
@@ -44,6 +44,16 @@ string flag: test
 int flag: 12
 bool flag: true
 string flag: default
+```
+
+- 指定方式
+
+```go
+-name //只支援bool
+-name=Jack
+-name Jack //不支援bool
+--name=Jack
+--name Jack //不支援bool
 ```
 
 ## 補充
@@ -55,3 +65,7 @@ string flag: default
 > ./main.exe -h
 
 使用-h來取得說明
+
+> ./main.exe noflag -intflag 12
+
+遇到沒有設定的noflag就會停止,因此-intflag不會執行
