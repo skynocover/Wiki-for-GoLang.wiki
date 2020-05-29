@@ -15,9 +15,10 @@ var (
 )
 
 func init() {
-  flag.IntVar(&intflag, "intflag", 0, "int flag value")
+  flag.IntVar(&intflag, "intflag", 0, "int flag value") //輸入的參數,flag名,預設值,提示值
   flag.BoolVar(&boolflag, "boolflag", false, "bool flag value")
   flag.StringVar(&stringflag, "stringflag", "default", "string flag value")
+  flag.StringVar(&stringflag, "s", "default", "string flag value") //用設置相同的flag名來設定短command
 }
 
 func main() {

@@ -101,7 +101,7 @@ fmt.Println(printStr)    //test str
 
  顯示方式  
  0  默認設定  
-  1  高亮    
+  1  高亮
  4  使用下畫線  
   5  閃爍  
   7  反白  
@@ -122,8 +122,9 @@ for b := 40; b <= 47; b++ { // 背景色彩 = 40-47
             fmt.Println("")
         }
         fmt.Println("")
-    } 
+    }
 ```
+
 ```go
 fmt.Printf("%c[1;40;32m%s%c[0m\n", 0x1B, "testPrintColor", 0x1B)
 ```
