@@ -12,6 +12,8 @@ var (
   intflag int
   boolflag bool
   stringflag string
+
+  var operator *string
 )
 
 func init() {
@@ -19,6 +21,10 @@ func init() {
   flag.BoolVar(&boolflag, "boolflag", false, "bool flag value")
   flag.StringVar(&stringflag, "stringflag", "default", "string flag value")
   flag.StringVar(&stringflag, "s", "default", "string flag value") //用設置相同的flag名來設定短command
+
+operator = flag.String("o", "+", "the math `operator`")
+fmt.Printfln(operator)    // 0xc00001a0b8
+fmt.Printfln(*operator)   // +
 }
 
 func main() {
@@ -55,6 +61,33 @@ string flag: default
 -name Jack //不支援bool
 --name=Jack
 --name Jack //不支援bool
+```
+
+### function
+
+- PrintDefaults
+  
+> 用來展示設定的flag
+  
+```go
+fmt.Fprintf(os.Stderr, "Usage: math [options] [root]\n")
+    fmt.Fprintf(os.Stderr, "  Currently, there are four URI routes could be used:\n")
+    flag.PrintDefaults()
+```
+
+- Arg(s)
+
+> 用來展示未指定的輸出
+
+```go
+math -o "*" -p=true 3 4
+
+flag.Arg(0) // get 3
+flag.Arg(1) // get 4
+
+math -o "*" -p=true 3 4
+len(flag.Args()) // get 2
+flag.Args()[0]   // get 3
 ```
 
 ## 補充

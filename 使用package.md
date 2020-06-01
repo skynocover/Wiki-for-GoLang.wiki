@@ -1,3 +1,5 @@
+# 使用package
+
 ## 將套件抓入src
   ``` go 
   go get github.com/syhlion/simplenum
@@ -16,4 +18,21 @@
 
 - get到的包會放在$GOPATH/pkg/mod
 
+### 載入本機package
+
+- 定義go.mod檔 module moduledemo
+
+```go
+import (
+    "moduledemo/mypackage"  
+)
+```
+
+### 載入隔壁資料夾的package
+
+- 兩個package都需要有mod
+- 使用replace
+
+require "mypackage" v0.0.0
+replace "mypackage" => "../mypackage"
   
