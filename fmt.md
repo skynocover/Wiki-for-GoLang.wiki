@@ -1,5 +1,12 @@
 # fmt
 
+> 可參考[go fmt](https://golang.org/pkg/fmt/)
+
+  - [輸入](#輸入)
+  - [輸出](#輸出)
+    - [顏色輸出](#顏色輸出)
+
+
 ## 輸入
 
 ### Scan
@@ -86,6 +93,65 @@ printStr := fmt.Sprintf("%s", testStr) //用這種方式來格式化符號
 fmt.Println(printStr)    //test str
 ```
 
+### 佔位符
+
+- %d
+
+> 會顯示格式化後的文字
+
+```go
+var pi = 3.1416
+var three = 3
+out := fmt.Sprintf("PI is %d,3 is %d", pi ,three)
+fmt.Println(out)
+// PI is 3,3 is %!d(float64=3.1416)
+```
+
+- %v
+
+> 會顯示原本的格式
+
+```go
+out2 := fmt.Sprintf("PI is %v,three is %v,True is %v", pi,three, true)
+fmt.Println(out2)
+//PI is 3.1416,three is 3,True is true
+```
+
+- 使用struct
+
+```go
+profile := &struct {
+	Name string
+	HP   int
+}{
+	Name: "rat",
+	HP:   150,
+}
+fmt.Printf("使用'%%+v' %+v\n", profile)
+fmt.Printf("使用'%%#v' %#v\n", profile)
+fmt.Printf("使用'%%T' %T\n", profile)
+//使用'%+v' &{Name:rat HP:150}
+//使用'%#v' &struct { Name string; HP int }{Name:"rat", HP:150}
+//使用'%T' *struct { Name string; HP int }
+```
+
+
+
+| 佔位符 |      功能      |
+| :----: | :------------: |
+|   %v   |    按值輸出    |
+|  %+v   |  對struct展開  |
+|   %b   |   二進位顯示   |
+|   %o   |     八進制     |
+|   %d   |     十進制     |
+|   %x   | 十六進制(小寫) |
+|   %X   | 十六進制(大寫) |
+|   %U   |    Unicode     |
+|   %f   |     float      |
+
+
+
+
 ### 顏色輸出
 
 |前景|背景|顏色|
@@ -97,7 +163,7 @@ fmt.Println(printStr)    //test str
 | 34|  44|  蓝色|
 |35  |45 | 紫红色|
 | 36 | 46|  青蓝色|
- |37 | 47 | 白色|
+|37 | 47 | 白色|
 
  顯示方式  
  0  默認設定  
