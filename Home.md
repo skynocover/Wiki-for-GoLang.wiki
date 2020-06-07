@@ -19,7 +19,7 @@
 - [fmt](fmt)
 - [gin](gin)
 - [flag](flag)
-- [godotnev](godotnev)
+- [godotenv](godotenv)
 - [sqlite](sqlite)
 
 # 保留字
