@@ -21,6 +21,7 @@
 - [flag](flag)
 - [godotenv](godotenv)
 - [sqlite](sqlite)
+- [gorm](gorm)
 
 # 保留字
 
