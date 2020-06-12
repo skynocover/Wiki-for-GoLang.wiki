@@ -7,10 +7,10 @@ import (
 ```
 
 - [json](#json)
-  - [基本轉換](#基本轉換)
-    - [陣列轉換](#陣列轉換)
-    - [巢狀結構](#巢狀結構)
-  - [轉型成map](#轉型成map)
+	- [基本轉換](#基本轉換)
+		- [陣列轉換](#陣列轉換)
+		- [巢狀結構](#巢狀結構)
+	- [轉型成map](#轉型成map)
 
 ## 基本轉換
 
@@ -29,10 +29,10 @@ type Person struct {
 
 func main() {
 	data := []byte(`{"id" : 1 , "name" : "Daniel"}`)
-    var person Person
+	var person Person
     
 	json.Unmarshal(data, &person)
-    fmt.Println(person)
+	fmt.Println(person)
     
 	jsondata, _ := json.Marshal(person)
 	fmt.Println(string(jsondata))
