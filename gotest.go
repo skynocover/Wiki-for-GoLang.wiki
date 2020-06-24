@@ -1,40 +1,80 @@
 package main
 
 import (
-    "github.com/golang/protobuf/proto"
-    "test/proto"
-    "log"
+    "fmt"
+    "github.com/looplab/fsm"
 )
 
+type Door struct {
+    To  string
+    FSM *fsm.FSM
+}
+
+func NewDoor(to string) *Door {
+    d := &Door{
+        To: to,
+    }
+
+    d.FSM = fsm.NewFSM(
+        "closed",
+        fsm.Events{
+            {Name: "open", Src: []string{"closed"}, Dst: "open"},
+            {Name: "close", Src: []string{"open"}, Dst: "closed"},
+        },
+        fsm.Callbacks{
+            "enter_state": func(e *fsm.Event) { d.enterState(e) },
+        },
+    )
+
+    return d
+}
+
+func (d *Door) enterState(e *fsm.Event) {
+    fmt.Printf("The door to %s is %s\n", d.To, e.Dst)
+}
+
 func main() {
-    // 为 AllPerson 填充数据
-    p1 := example.Person{
-        Id:*proto.Int32(1),
-        Name:*proto.String("xieyanke"),
-    }
+    this := fsm.NewFSM(
+        "pending", //初始值
+        fsm.Events{
+            {Name:"Start",Src:[]string{"pending","End"}, Dst:"Mission"},
+            {Name:"Play",Src:[]string{"Mission","Play"}, Dst:"Play"},
+            {Name:"Support",Src:[]string{"Mission","Play"}, Dst:"End"},
+            //{Name:"Yellow",Src:[]string{"Bule","Red"}, Dst:"Yellow"},
+        },
+        fsm.Callbacks{ //成功設置後執行
+            "enter_state": func(e *fsm.Event) { 
+                fmt.Println("this event is:"+e.Event) 
+                fmt.Println("this src is:"+e.Src)  
+                fmt.Println("this des is:"+e.Dst) 
+            },
+        },
+    )
 
-    p2 := example.Person{
-        Id:2,
-        Name:"gopher",
-    }
 
-    all_p := example.AllPerson{
-        Per:[]*example.Person{&p1, &p2},
-    }
-
-    // 对数据进行序列化
-    data, err := proto.Marshal(&all_p)  
+    err := this.Event("Start")
     if err != nil {
-        log.Fatalln("Mashal data error:", err)
+        fmt.Println("first------")
+        fmt.Println(err)
     }
 
-    // 对已经序列化的数据进行反序列化
-    var target example.AllPerson
-    err = proto.Unmarshal(data, &target)
-    if err != nil{
-        log.Fatalln("UnMashal data error:", err)
+    if err:=this.Event("Play");err!= nil {
+        fmt.Println("Second------")
+        fmt.Println(err)
     }
 
-    println(target.Per[0].Name) // 打印第一个 person Name 的值进行反序列化验证
-    println(target.Per[1].Name) // 打印第一个 person Name 的值进行反序列化验证
+    if err:=this.Event("Play");err!= nil {
+        fmt.Println("Third------")
+        fmt.Println(err)
+    }
+
+    if err:=this.Event("Support");err!= nil {
+        fmt.Println("Forth------")
+        fmt.Println(err)
+    }
+    
+    if err:=this.Event("Start");err!= nil {
+        fmt.Println("Fifth------")
+        fmt.Println(err)
+    }
 }
