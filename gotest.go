@@ -1,27 +1,80 @@
 package main
 
 import (
-	"fmt"
-	"encoding/json"
+    "fmt"
+    "github.com/looplab/fsm"
 )
 
+type Door struct {
+    To  string
+    FSM *fsm.FSM
+}
+
+func NewDoor(to string) *Door {
+    d := &Door{
+        To: to,
+    }
+
+    d.FSM = fsm.NewFSM(
+        "closed",
+        fsm.Events{
+            {Name: "open", Src: []string{"closed"}, Dst: "open"},
+            {Name: "close", Src: []string{"open"}, Dst: "closed"},
+        },
+        fsm.Callbacks{
+            "enter_state": func(e *fsm.Event) { d.enterState(e) },
+        },
+    )
+
+    return d
+}
+
+func (d *Door) enterState(e *fsm.Event) {
+    fmt.Printf("The door to %s is %s\n", d.To, e.Dst)
+}
+
 func main() {
-	data := []byte(`{"cId" : "A" , "cType" : "English" , "saddr" : { "hsnId" : "C" , "addr" : "中正路12號" } , "persons" : [{"id" : 1 , "name" : "Daniel"},{"id" : 2 , "name" : "Allen"},{"id" : 3 , "name" : "Sam"}]}`)
-	var jsonObj map[string]interface{}
-	json.Unmarshal([]byte(data), &jsonObj) //將解譯過的資料放至於jsonObj
+    this := fsm.NewFSM(
+        "pending", //初始值
+        fsm.Events{
+            {Name:"Start",Src:[]string{"pending","End"}, Dst:"Mission"},
+            {Name:"Play",Src:[]string{"Mission","Play"}, Dst:"Play"},
+            {Name:"Support",Src:[]string{"Mission","Play"}, Dst:"End"},
+            //{Name:"Yellow",Src:[]string{"Bule","Red"}, Dst:"Yellow"},
+        },
+        fsm.Callbacks{ //成功設置後執行
+            "enter_state": func(e *fsm.Event) { 
+                fmt.Println("this event is:"+e.Event) 
+                fmt.Println("this src is:"+e.Src)  
+                fmt.Println("this des is:"+e.Dst) 
+            },
+        },
+    )
 
-	classID := jsonObj["cId"].(string)
-	fmt.Println(classID)
 
-	studentsAddr := jsonObj["saddr"].(map[string]interface{}) //巢狀map
-	hsnID := studentsAddr["hsnId"].(string)
-	fmt.Println(hsnID)
+    err := this.Event("Start")
+    if err != nil {
+        fmt.Println("first------")
+        fmt.Println(err)
+    }
 
-	persons := jsonObj["persons"].([]interface{})
-	for _, p := range persons {
-		person := p.(map[string]interface{})
-		id := int(person["id"].(float64))
-		name := person["name"].(string)
-		fmt.Printf("%d , %v \n", id, name)
-	}
+    if err:=this.Event("Play");err!= nil {
+        fmt.Println("Second------")
+        fmt.Println(err)
+    }
+
+    if err:=this.Event("Play");err!= nil {
+        fmt.Println("Third------")
+        fmt.Println(err)
+    }
+
+    if err:=this.Event("Support");err!= nil {
+        fmt.Println("Forth------")
+        fmt.Println(err)
+    }
+    
+    if err:=this.Event("Start");err!= nil {
+        fmt.Println("Fifth------")
+        fmt.Println(err)
+    }
 }
