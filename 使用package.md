@@ -36,3 +36,7 @@ import (
 require "mypackage" v0.0.0
 replace "mypackage" => "../mypackage"
   
+
+## 使用靜態的package
+
+[靜態package](靜態package)
