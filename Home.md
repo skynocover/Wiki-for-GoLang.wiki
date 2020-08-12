@@ -3,7 +3,6 @@
 
 - [編譯](編譯)
 - [go指令](go指令)
-- [指令](指令)
 - [init](init)
 
 # import
@@ -25,6 +24,7 @@
 - [json](json)
 - [protoc](protoc)
 - [fsm](fsm)
+- [sync](sync)
 
 # 保留字
 

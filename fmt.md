@@ -194,3 +194,37 @@ for b := 40; b <= 47; b++ { // 背景色彩 = 40-47
 ```go
 fmt.Printf("%c[1;40;32m%s%c[0m\n", 0x1B, "testPrintColor", 0x1B)
 ```
+
+
+## 指標
+
+> 顯示位址
+```go
+fmt.Println(&a)
+```
+----
+## 若傳值為變數
+```go
+func Compute(a int) {
+	a = 0
+}
+func main() {
+	x := 5
+	Compute(x)
+	fmt.Println(x)
+}
+```
+> 5
+
+若傳值為位址
+```go
+func Compute(a *int) {
+	*a = 0
+}
+func main() {
+	x := 5
+	Compute(&x)
+	fmt.Println(x)
+}
+```
+> 0x414020
