@@ -22,6 +22,17 @@
     fmt.Println(f.Stat())
 ```
 
+- 刪除檔案
+
+```go
+if err := os.Remove(files.Path); err != nil {
+	if os.IsNotExist(err) {
+		return
+	}
+	return
+}
+```
+
 - 重新命名
 
 ```go
@@ -32,6 +43,19 @@
 			os.Rename("1.go", "widuu_1.go")
 		}
     }
+```
+
+- 檔案大小
+
+```go
+	fileInfo, err := os.Stat(file.Path)
+	if err != nil {
+		log.Println(fmt.Sprintf("file id: %d, err: %v", file.ID, err))
+		return
+	}
+	size := fileInfo.Size()
+	file.Size = byteCountSI(size)
+	return
 ```
 
 - 檔案比較
